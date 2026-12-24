@@ -58,10 +58,7 @@
 
         <!-- Actions Bar -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button id="syncRefreshBtn" type="button" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold transition shadow-xs" title="تحديث من السحابة">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-teal-700"></i>
-            <span id="cloudStatusText" class="hidden sm:inline">مزامنة</span>
-          </button>
+
 
           <!-- Notifications Bell -->
           <button id="openNotificationsBtn" type="button" class="relative p-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition shadow-xs" title="الإشعارات والتنبيهات">
@@ -156,7 +153,7 @@
           <span>إرسال إشعار</span>
         </button>
         <button id="openSettingsBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 font-bold transition">
-          الإعدادات والربط
+          الإعدادات
         </button>
         <button id="exitSupervisorBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-200/80 hover:bg-amber-300 font-bold transition">
           خروج
@@ -898,7 +895,7 @@
   <div id="settingsModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base sm:text-lg font-extrabold text-slate-800">إعدادات المشرف والربط السحابي</h3>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-800">إعدادات المشرف</h3>
         <button data-close-modal="settingsModal" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -917,24 +914,6 @@
             <input id="newPinInput" type="text" inputmode="numeric" maxlength="10" placeholder="الرمز الجديد" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-bold" />
             <button id="savePinBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-700 text-white font-bold">تحديث</button>
           </div>
-        </div>
-        <div class="pt-3 border-t border-slate-100 space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="font-extrabold text-teal-900">ربط السحابة (Google Sheets / npoint)</label>
-            <span id="settingsCloudBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">غير مربوط</span>
-          </div>
-          <p class="text-[11px] text-slate-500">اربط الموقع برابط Google Sheets Apps Script أو npoint.io لحفظ النتائج والدردشات والاعتراضات عبر جميع الجوالات.</p>
-          <input id="cloudUrlInput" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
-          <div class="grid grid-cols-3 gap-2">
-            <button id="connectCloudBtn" type="button" class="py-2 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold">حفظ للسحابة</button>
-            <button id="pullCloudBtn" type="button" class="py-2 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold">جلب وعرض</button>
-            <button id="downloadCloudHtmlBtn" type="button" class="py-2 px-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold">تنزيل مربوط</button>
-          </div>
-          <details class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 text-[11px] text-slate-700 space-y-1.5">
-            <summary class="font-bold cursor-pointer text-teal-800">كود Google Sheets Apps Script الجاهز (اضغط للعرض)</summary>
-            <p class="text-[10px] text-slate-500">انشره كـ Web App بصلاحية الوصول (Anyone):</p>
-            <button id="copyAppsScriptBtn" type="button" class="w-full py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-[11px]">نسخ كود Google Sheets</button>
-          </details>
         </div>
         <div class="pt-3 border-t border-slate-100">
           <button id="resetDataBtn" type="button" class="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold transition">
@@ -958,6 +937,8 @@
   </div>
 
   <script>
+    window.__INITIAL_IMPORT_DATA__ = {"pin":"1430","supervisorName":"محمد بن عبدالحكيم السعيد/جواد بن خالد العنقري","updatedAt":1798033200227,"halaqaChats":{},"tickets":[],"notifications":[{"id":"n_welcome","body":"يمكن لكل طالب ومعلم الدخول برمز حلقته لمتابعة المباريات والمشاركة في الدردشة الخاصة أو رفع أي ملاحظة للمشرف.","title":"مرحباً بكم في بوابة الإشراف الرياضي","createdAt":"2026-12-16T02:12:34.638Z","targetHalaqaId":"all"}],"tournaments":{"football_league":{"id":"football_league","category":"football","mode":"league","icon":"⚽","title":"دوري كرة القدم (دوري الحلقات)","subtitle":"9 فرق | دور واحد (9 جولات)","teams":[{"id":"t1","name":"حلقة البراء بن عازب","group":"المجموعة الأولى","baseRed":0,"teacher":"وائل السيد","students":["ريان التركي","أحمد عبد الفتاح","محمد قاسم 🟨1","عبد الرحمن السعيد","نايف المطيري","عزام الرشيدي","وليد علي","فارس العيسى","تركي الصويحي","زاهر عرفات"],"accessCode":"101","baseYellow":1,"teacherCode":"201","baseSuspensions":0},{"id":"t2","name":"حلقة أبو بكر الصديق","group":"المجموعة الأولى","baseRed":0,"teacher":"عبدالمحسن التركي","students":["فيصل السعيد","نوح الرشيدي","خالد الفوران","سعود الشمري","منصور السلمان","سعود السلمان","عبدالله القحطاني","نايف العتيبي","الوليد السلمان","أحمد أبدام","صالح زمال"],"accessCode":"102","baseYellow":0,"teacherCode":"202","baseSuspensions":0},{"id":"t3","name":"حلقة عثمان بن عفان","group":"المجموعة الأولى","baseRed":0,"teacher":"سمير محمد 🟨1","students":["عزام القحطاني","عبد السلام إسماعيل","يوسف فهاد","سقاف العدواني","عبد العزيز القاسم 🟨3","عبد الملك المحرج","عمر التركي","أيمن زمام","سعد شنان","ناصر عايض"],"accessCode":"103","baseYellow":4,"teacherCode":"203","baseSuspensions":1},{"id":"t4","name":"حلقة الزبير بن العوام","group":"المجموعة الثانية","baseRed":0,"teacher":"أنس التركي","students":["حسين الرشيدي","صالح الشرهان","يحيى الجبلي","بندر القحطاني","صالح السعيّد","سطام الضويحي","فيصل الحزاب","فارس القحطاني","صهيب الجبلي","وائل سليم 🟨1"],"accessCode":"104","baseYellow":1,"teacherCode":"204","baseSuspensions":0},{"id":"t5","name":"حلقة خالد بن الوليد","group":"المجموعة الثانية","baseRed":0,"teacher":"عمر العمران","students":["فيصل الفايز","زيد السعيّد","سلمان السلمان","عبد الرحمن الجبلي","خالد العيسى","أصيل بن عبدالعزيز 🟨1","عبدالله المعيوف","أحمد جوبا","راكان السلمان 🟨1","سعود الضويحي"],"accessCode":"105","baseYellow":2,"teacherCode":"205","baseSuspensions":0},{"id":"t6","name":"حلقة عبد الله بن قيس","group":"المجموعة الثانية","baseRed":0,"teacher":"سعود الدايل 🟨1","students":["سامي محمد","خالد الفايز","مشعل الشلهوب","محمد الصايدي","عمر المطيري","غازي السهلي","خالد عبد الوهاب","محمد الجبلي","شلهوب الشلهوب","موسى شنان"],"accessCode":"106","baseYellow":1,"teacherCode":"206","baseSuspensions":0},{"id":"t7","name":"حلقة أبي بن كعب","group":"المجموعة الثالثة","baseRed":0,"teacher":"فيصل العسيلان","students":["أحمد عيسى","محمد الأحيدب","حسين العامري","عبدالله شنان","محمد الشلهوب","بسام الضويحي","فهد أبو سبيحه","طلال أبو سبيحه","عبدالله الضويحي","محمد نايف"],"accessCode":"107","baseYellow":3,"teacherCode":"207","baseSuspensions":1},{"id":"t8","name":"حلقة سعد بن معاذ","group":"المجموعة الثالثة","baseRed":0,"teacher":"محمد الغانم","students":["مالك السلمان","سالم قناب","عمر العنقري","يزن العيسى","توفيق الرشيدي","أيمن قاسم","فهد الشرهان","إبراهيم السيف","عزام العنقري 🟨1","ريان السعيد","محمد أحمد"],"accessCode":"108","baseYellow":1,"teacherCode":"208","baseSuspensions":0},{"id":"t9","name":"حلقة علي بن أبي طالب","group":"المجموعة الثالثة","baseRed":0,"teacher":"السيد أبو اليزيد","students":["رياض الصايدي","معصم العدواني","عبدالمحسن علي الاحيدب","طارق العسكر","إبراهيم جوبا","سلطان ميسر","احمد العامري","عبدالعزيز المعيوف","مشعل مروان","احمد عبدالرزاق"],"accessCode":"109","baseYellow":2,"teacherCode":"209","baseSuspensions":0}],"byes":{"1":"t5","2":"t1","3":"t4","4":"t8","5":"t3","6":"t7","7":"t2","8":"t6","9":"t9"},"matches":[{"id":"fm1","day":"","round":1,"awayId":"t9","events":[],"homeId":"t1","played":true,"dateTime":"","awayScore":2,"homeScore":4,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm2","day":"","round":1,"awayId":"t8","events":[],"homeId":"t2","played":true,"dateTime":"","awayScore":0,"homeScore":3,"setDetails":"","penaltyWinner":"","withdrawnTeamId":"t8"},{"id":"fm3","day":"","round":1,"awayId":"t7","events":[],"homeId":"t3","played":true,"dateTime":"","awayScore":4,"homeScore":6,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm4","day":"","round":1,"awayId":"t6","events":[],"homeId":"t4","played":true,"dateTime":"","awayScore":2,"homeScore":4,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm5","day":"","round":2,"awayId":"t4","events":[],"homeId":"t5","played":true,"dateTime":"","awayScore":2,"homeScore":6,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm6","day":"","round":2,"awayId":"t3","events":[],"homeId":"t6","played":true,"dateTime":"","awayScore":4,"homeScore":6,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm7","day":"","round":2,"awayId":"t2","events":[],"homeId":"t7","played":true,"dateTime":"","awayScore":8,"homeScore":1,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm8","day":"","round":2,"awayId":"t9","events":[],"homeId":"t8","played":true,"dateTime":"","awayScore":3,"homeScore":0,"setDetails":"","penaltyWinner":"","withdrawnTeamId":"t8"},{"id":"fm9","day":"","round":3,"awayId":"t8","events":[],"homeId":"t1","played":true,"dateTime":"","awayScore":2,"homeScore":4,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm10","day":"","round":3,"awayId":"t7","events":[],"homeId":"t9","played":true,"dateTime":"","awayScore":0,"homeScore":3,"setDetails":"","penaltyWinner":"","withdrawnTeamId":"t7"},{"id":"fm11","day":"","round":3,"awayId":"t6","events":[],"homeId":"t2","played":true,"dateTime":"2026-12-21T16:00","awayScore":3,"homeScore":0,"setDetails":"","penaltyWinner":"","withdrawnTeamId":"t2"},{"id":"fm12","day":"","round":3,"awayId":"t5","events":[{"type":"yellow","player":"ناصر عايض","teamId":"t3"}],"homeId":"t3","played":true,"dateTime":"2026-12-22T16:00","awayScore":5,"homeScore":1,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm13","day":"","round":4,"awayId":"t3","events":[],"homeId":"t4","played":true,"dateTime":"2026-12-23T16:00","awayScore":6,"homeScore":3,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm14","day":"","round":4,"awayId":"t2","events":[],"homeId":"t5","played":false,"dateTime":"2026-12-27T16:00","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm15","day":"","round":4,"awayId":"t9","events":[],"homeId":"t6","played":false,"dateTime":"2026-12-28T16:00","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm16","day":"","round":4,"awayId":"t1","events":[],"homeId":"t7","played":false,"dateTime":"2026-12-29T16:00","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm17","day":"","round":5,"awayId":"t7","events":[],"homeId":"t8","played":false,"dateTime":"2026-12-30T16:00","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm18","day":"","round":5,"awayId":"t6","events":[],"homeId":"t1","played":false,"dateTime":"2027-01-18T16:00","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm19","day":"","round":5,"awayId":"t5","events":[],"homeId":"t9","played":false,"dateTime":"2027-01-19T16:00","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm20","day":"","round":5,"awayId":"t4","events":[],"homeId":"t2","played":false,"dateTime":"2027-01-20T16:00","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"fm21","day":"","round":6,"awayId":"t2","events":[],"homeId":"t3","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm22","day":"","round":6,"awayId":"t9","events":[],"homeId":"t4","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm23","day":"","round":6,"awayId":"t1","events":[],"homeId":"t5","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm24","day":"","round":6,"awayId":"t8","events":[],"homeId":"t6","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm25","day":"","round":7,"awayId":"t6","events":[],"homeId":"t7","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm26","day":"","round":7,"awayId":"t5","events":[],"homeId":"t8","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm27","day":"","round":7,"awayId":"t4","events":[],"homeId":"t1","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm28","day":"","round":7,"awayId":"t3","events":[],"homeId":"t9","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm29","day":"","round":8,"awayId":"t9","events":[],"homeId":"t2","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm30","day":"","round":8,"awayId":"t1","events":[],"homeId":"t3","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm31","day":"","round":8,"awayId":"t8","events":[],"homeId":"t4","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm32","day":"","round":8,"awayId":"t7","events":[],"homeId":"t5","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm33","day":"","round":9,"awayId":"t5","events":[],"homeId":"t6","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm34","day":"","round":9,"awayId":"t4","events":[],"homeId":"t7","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm35","day":"","round":9,"awayId":"t3","events":[],"homeId":"t8","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""},{"id":"fm36","day":"","round":9,"awayId":"t2","events":[],"homeId":"t1","played":false,"dateTime":"","awayScore":null,"homeScore":null,"penaltyWinner":"","withdrawnTeamId":""}],"rules":{"points":["الفريق الفائز في الوقت الأصلي يحصل على (3 نقاط).","الفريق الفائز عن طريق ركلات الترجيح يحصل على (نقطتان).","الفريق الخاسر بركلات الترجيح يحصل على (نقطة واحدة).","الفريق الخاسر في الوقت الأصلي يحصل على (صفر نقاط)."],"general":["تقام مباراة واحدة فقط في اليوم المخصص، ويجب التزام جميع اللاعبين بالبدلة الرياضية المخصصة.","يُرجى احترام قرارات طاقم التحكيم وعدم مجادلتهم، إلا عن طريق قائد الفريق المحدد من قبل معلم الحلقة.","عدد اللاعبين في الملعب (6) لاعبين وأقل عدد ممكن (4) لبدء المباراة.","في حال انسحاب أي حلقة من المباراة تُحتسب خاسرة بنتيجة (3 - 0).","في حال تعادل الفرق في النقاط بالترتيب، يتم الرجوع إلى فارق الأهداف ثم الأهداف المسجلة ثم المواجهات المباشرة."],"duration":["مدة الشوط الأول: (15) دقيقة.","مدة الشوط الثاني: (10) دقائق."]}},"football_cup":{"id":"football_cup","category":"football","mode":"knockout","icon":"🏆","title":"كأس الحلقة — كرة القدم","subtitle":"بطولة خروج مغلوب | الفائز يتأهل للدور التالي","teams":[{"id":"football_cup_t1","name":"حلقة البراء بن عازب","group":"المجموعة الأولى","baseRed":0,"teacher":"وائل السيد","students":["ريان التركي","أحمد عبد الفتاح","محمد قاسم 🟨1","عبد الرحمن السعيد","نايف المطيري","عزام الرشيدي","وليد علي","فارس العيسى","تركي الصويحي","زاهر عرفات"],"accessCode":"101","baseYellow":0,"teacherCode":"201","baseSuspensions":0},{"id":"football_cup_t2","name":"حلقة أبو بكر الصديق","group":"المجموعة الأولى","baseRed":0,"teacher":"عبدالمحسن التركي","students":["فيصل السعيد","نوح الرشيدي","خالد الفوران","سعود الشمري","منصور السلمان","سعود السلمان","عبدالله القحطاني","نايف العتيبي","الوليد السلمان","أحمد أبدام","صالح زمال"],"accessCode":"102","baseYellow":0,"teacherCode":"202","baseSuspensions":0},{"id":"football_cup_t3","name":"حلقة عثمان بن عفان","group":"المجموعة الأولى","baseRed":0,"teacher":"سمير محمد 🟨1","students":["عزام القحطاني","عبد السلام إسماعيل","يوسف فهاد","سقاف العدواني","عبد العزيز القاسم 🟨3","عبد الملك المحرج","عمر التركي","أيمن زمام","سعد شنان","ناصر عايض"],"accessCode":"103","baseYellow":0,"teacherCode":"203","baseSuspensions":0},{"id":"football_cup_t4","name":"حلقة الزبير بن العوام","group":"المجموعة الثانية","baseRed":0,"teacher":"أنس التركي","students":["حسين الرشيدي","صالح الشرهان","يحيى الجبلي","بندر القحطاني","صالح السعيّد","سطام الضويحي","فيصل الحزاب","فارس القحطاني","صهيب الجبلي","وائل سليم 🟨1"],"accessCode":"104","baseYellow":0,"teacherCode":"204","baseSuspensions":0},{"id":"football_cup_t5","name":"حلقة خالد بن الوليد","group":"المجموعة الثانية","baseRed":0,"teacher":"عمر العمران","students":["فيصل الفايز","زيد السعيّد","سلمان السلمان","عبد الرحمن الجبلي","خالد العيسى","أصيل بن عبدالعزيز 🟨1","عبدالله المعيوف","أحمد جوبا","راكان السلمان 🟨1","سعود الضويحي"],"accessCode":"105","baseYellow":0,"teacherCode":"205","baseSuspensions":0},{"id":"football_cup_t6","name":"حلقة عبد الله بن قيس","group":"المجموعة الثانية","baseRed":0,"teacher":"سعود الدايل 🟨1","students":["سامي محمد","خالد الفايز","مشعل الشلهوب","محمد الصايدي","عمر المطيري","غازي السهلي","خالد عبد الوهاب","محمد الجبلي","شلهوب الشلهوب","موسى شنان"],"accessCode":"106","baseYellow":0,"teacherCode":"206","baseSuspensions":0},{"id":"football_cup_t7","name":"حلقة أبي بن كعب","group":"المجموعة الثالثة","baseRed":0,"teacher":"فيصل العسيلان","students":["أحمد عيسى","محمد الأحيدب","حسين العامري","عبدالله شنان","محمد الشلهوب","بسام الضويحي","فهد أبو سبيحه","طلال أبو سبيحه","عبدالله الضويحي","محمد نايف"],"accessCode":"107","baseYellow":0,"teacherCode":"207","baseSuspensions":0},{"id":"football_cup_t8","name":"حلقة سعد بن معاذ","group":"المجموعة الثالثة","baseRed":0,"teacher":"محمد الغانم","students":["مالك السلمان","سالم قناب","عمر العنقري","يزن العيسى","توفيق الرشيدي","أيمن قاسم","فهد الشرهان","إبراهيم السيف","عزام العنقري 🟨1","ريان السعيد","محمد أحمد"],"accessCode":"108","baseYellow":0,"teacherCode":"208","baseSuspensions":0},{"id":"football_cup_t9","name":"حلقة علي بن أبي طالب","group":"المجموعة الثالثة","baseRed":0,"teacher":"السيد أبو اليزيد","students":["رياض الصايدي","معصم العدواني","عبدالمحسن علي الاحيدب","طارق العسكر","إبراهيم جوبا","سلطان ميسر","احمد العامري","عبدالعزيز المعيوف","مشعل مروان","احمد عبدالرزاق"],"accessCode":"109","baseYellow":0,"teacherCode":"209","baseSuspensions":0}],"byes":{},"matches":[{"id":"football_cup_ko_1_0_1797771531645","day":"","round":1,"awayId":"football_cup_t2","events":[],"homeId":"football_cup_t6","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_1_1_1797771531645","day":"","round":1,"awayId":"football_cup_t5","events":[],"homeId":"football_cup_t4","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_1_2_1797771531645","day":"","round":1,"awayId":"football_cup_t1","events":[],"homeId":"football_cup_t9","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_1_3_1797771531645","day":"","round":1,"awayId":"football_cup_t3","events":[],"homeId":"football_cup_t8","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_1_4_1797771531645","day":"","round":1,"awayId":"","events":[],"homeId":"football_cup_t7","played":true,"dateTime":"","awayScore":0,"homeScore":3,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_2_0_1797771531645","day":"","round":2,"awayId":"","events":[],"homeId":"","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_2_1_1797771531645","day":"","round":2,"awayId":"","events":[],"homeId":"","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_2_2_1797771531645","day":"","round":2,"awayId":"","events":[],"homeId":"football_cup_t7","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_2_3_1797771531645","day":"","round":2,"awayId":"","events":[],"homeId":"","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_3_0_1797771531645","day":"","round":3,"awayId":"","events":[],"homeId":"","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_3_1_1797771531645","day":"","round":3,"awayId":"","events":[],"homeId":"","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""},{"id":"football_cup_ko_4_0_1797771531645","day":"","round":4,"awayId":"","events":[],"homeId":"","played":false,"dateTime":"","awayScore":null,"homeScore":null,"setDetails":"","penaltyWinner":"","withdrawnTeamId":""}],"rules":{"points":["في حال انتهاء الوقت الأصلي بالتعادل، تُحسم المباراة مباشرة بركلات الترجيح لتحديد المتأهل.","بطل الكأس ووصيف الكأس يتأهلان مباشرة لبطولة سوبر الحلقة."],"general":["تُقام البطولة بنظام خروج المغلوب من مباراة واحدة.","يلتزم جميع اللاعبين بالبدلة الرياضية واحترام قرارات طاقم التحكيم.","في حال انسحاب أي فريق يُحتسب خاسراً بنتيجة (3 - 0) ويتأهل الخصم."],"duration":["مدة الشوط الأول (15) دقيقة والشوط الثاني (10) دقائق."]}},"football_super":{"id":"football_super","category":"football","mode":"super","icon":"⚡","title":"سوبر الحلقة — كرة القدم","subtitle":"3 مباريات: الأول × وصيف الكأس | بطل الكأس × وصيف الدوري | النهائي","teams":[{"id":"t1","name":"حلقة البراء بن عازب","group":"المجموعة الأولى","baseRed":0,"teacher":"وائل السيد","students":["ريان التركي","أحمد عبد الفتاح","محمد قاسم 🟨1","عبد الرحمن السعيد","نايف المطيري","عزام الرشيدي","وليد علي","فارس العيسى","تركي الصويحي","زاهر عرفات"],"accessCode":"101","baseYellow":0,"teacherCode":"201","baseSuspensions":0},{"id":"t2","name":"حلقة أبو بكر الصديق","group":"المجموعة الأولى","baseRed":0,"teacher":"عبدالمحسن التركي","students":["فيصل السعيد","نوح الرشيدي","خالد الفوران","سعود الشمري","منصور السلمان","سعود السلمان","عبدالله القحطاني","نايف العتيبي","الوليد السلمان","أحمد أبدام","صالح زمال"],"accessCode":"102","baseYellow":0,"teacherCode":"202","baseSuspensions":0},{"id":"t3","name":"حلقة عثمان بن عفان","group":"المجموعة الأولى","baseRed":0,"teacher":"سمير محمد 🟨1","students":["عزام القحطاني","عبد السلام إسماعيل","يوسف فهاد","سقاف العدواني","عبد العزيز القاسم 🟨3","عبد الملك المحرج","عمر التركي","أيمن زمام","سعد شنان","ناصر عايض"],"accessCode":"103","baseYellow":0,"teacherCode":"203","baseSuspensions":0},{"id":"t4","name":"حلقة الزبير بن العوام","group":"المجموعة الثانية","baseRed":0,"teacher":"أنس التركي","students":["حسين الرشيدي","صالح الشرهان","يحيى الجبلي","بندر القحطاني","صالح السعيّد","سطام الضويحي","فيصل الحزاب","فارس القحطاني","صهيب الجبلي","وائل سليم 🟨1"],"accessCode":"104","baseYellow":0,"teacherCode":"204","baseSuspensions":0},{"id":"t5","name":"حلقة خالد بن الوليد","group":"المجموعة الثانية","baseRed":0,"teacher":"عمر العمران","students":["فيصل الفايز","زيد السعيّد","سلمان السلمان","عبد الرحمن الجبلي","خالد العيسى","أصيل بن عبدالعزيز 🟨1","عبدالله المعيوف","أحمد جوبا","راكان السلمان 🟨1","سعود الضويحي"],"accessCode":"105","baseYellow":0,"teacherCode":"205","baseSuspensions":0},{"id":"t6","name":"حلقة عبد الله بن قيس","group":"المجموعة الثانية","baseRed":0,"teacher":"سعود الدايل 🟨1","students":["سامي محمد","خالد الفايز","مشعل الشلهوب","محمد الصايدي","عمر المطيري","غازي السهلي","خالد عبد الوهاب","محمد الجبلي","شلهوب الشلهوب","موسى شنان"],"accessCode":"106","baseYellow":0,"teacherCode":"206","baseSuspensions":0},{"id":"t7","name":"حلقة أبي بن كعب","group":"المجموعة الثالثة","baseRed":0,"teacher":"فيصل العسيلان","students":["أحمد عيسى","محمد الأحيدب","حسين العامري","عبدالله شنان","محمد الشلهوب","بسام الضويحي","فهد أبو سبيحه","طلال أبو سبيحه","عبدالله الضويحي","محمد نايف"],"accessCode":"107","baseYellow":0,"teacherCode":"207","baseSuspensions":0},{"id":"t8","name":"حلقة سعد بن معاذ","group":"المجموعة الثالثة","baseRed":0,"teacher":"محمد الغانم","students":["مالك السلمان","سالم قناب","عمر العنقري","يزن العيسى","توفيق الرشيدي","أيمن قاسم","فهد الشرهان","إبراهيم السيف","عزام العنقري 🟨1","ريان السعيد","محمد أحمد"],"accessCode":"108","baseYellow":0,"teacherCode":"208","baseSuspensions":0},{"id":"t9","name":"حلقة علي بن أبي طالب","group":"المجموعة الثالثة","baseRed":0,"teacher":"يُضاف لاحقاً","students":[],"accessCode":"109","baseYellow":0,"teacherCode":"209","baseSuspensions":0}],"byes":{},"matches":[],"rules":{"points":["عند التعادل في الوقت الأصلي يتم اللجوء مباشرة لركلات الترجيح.","في حال انسحاب أي فريق يُحتسب خاسراً بنتيجة (3 - 0)."],"general":["تجمع بطولة سوبر الحلقة أربعة فرق في 3 مباريات حاسمة بنظام خروج المغلوب.","المباراة الأولى: بطل الدوري (الأول) ضد وصيف الكأس.","المباراة الثانية: بطل الكأس ضد وصيف الدوري (الثاني).","المباراة الثالثة (النهائي): الفائز من الأولى ضد الفائز من الثانية."],"duration":["مدة الشوط الأول (15) دقيقة والشوط الثاني (10) دقائق."]}},"volleyball":{"id":"volleyball","category":"other","mode":"league","icon":"🏐","title":"دوري كرة الطائرة","subtitle":"نظام الأشواط | إدارة النتائج والترتيب","teams":[],"byes":{},"matches":[],"rules":{"points":["الفوز بفارق شوطين أو أكثر (2-0 أو 3-0 أو 3-1): (3 نقاط) للفائز و(صفر) للخاسر.","الفوز بالشوط الفاصل (2-1 أو 3-2): (نقطتان) للفائز و(نقطة واحدة) للخاسر."],"general":["عدد اللاعبين في الملعب (6) لاعبين لكل فريق، ويلتزم اللاعبون بالزي الرياضي المخصص.","احترام قرارات الحكم وعدم الاعتراض إلا من خلال قائد الفريق المعتمد.","في حال انسحاب فريق يُحتسب خاسراً بنتيجة (3 - 0)."],"duration":["يُحسم الشوط بوصول أحد الفريقين إلى (25) نقطة بفارق نقطتين على الأقل.","الشوط الفاصل من (15) نقطة بفارق نقطتين."]}},"foosball":{"id":"foosball","category":"other","mode":"knockout","participantType":"duo","icon":"🕹️","title":"كرة قدم الطاولة (فرفيرة)","subtitle":"فريق مكون من اثنين | خروج مغلوب","teams":[],"byes":{},"matches":[],"rules":{"points":["الفائز يتأهل مباشرة للدور التالي حتى النهائي."],"general":["يتكون كل فريق من لاعبين اثنين (ثنائي).","تُقام البطولة بنظام خروج المغلوب."],"duration":["المباراة من شوط واحد إلى (10) أهداف أو حسب ما يحدده المشرف الرياضي."]}},"table_tennis":{"id":"table_tennis","category":"other","mode":"knockout","participantType":"single","icon":"🏓","title":"بطولة تنس الطاولة","subtitle":"منافسات فردية | خروج مغلوب","teams":[],"byes":{},"matches":[],"rules":{"points":["الفائز يتأهل للدور التالي حتى المباراة النهائية."],"general":["البطولة فردية (لاعب ضد لاعب) بنظام خروج المغلوب."],"duration":["تُحسم المباراة من أفضلية (3) أشواط، وكل شوط من (11) نقطة."]}},"air_hockey":{"id":"air_hockey","category":"other","mode":"knockout","participantType":"single","icon":"🏒","title":"بطولة هوكي الطاولة","subtitle":"منافسات فردية | خروج مغلوب","teams":[],"byes":{},"matches":[],"rules":{"points":["الفائز يتأهل مباشرة للدور التالي."],"general":["البطولة فردية (لاعب ضد لاعب) بنظام خروج المغلوب."],"duration":["تنتهي المباراة بوصول أحد اللاعبين إلى (7) أهداف."]}},"fifa27":{"id":"fifa27","category":"other","mode":"knockout","participantType":"duo","icon":"🎮","title":"بطولة فيفا 27 (FIFA 27)","subtitle":"فريق مكون من اثنين (2×2) | خروج مغلوب","teams":[],"byes":{},"matches":[],"rules":{"points":["في حال التعادل يتم اللجوء للأشواط الإضافية ثم ركلات الترجيح."],"general":["يتكون كل فريق من لاعبين اثنين (ثنائي 2 ضد 2).","تُقام البطولة بنظام خروج المغلوب."],"duration":["مدة الشوط (5 أو 6) دقائق حسب إعدادات المشرف الرياضي."]}}}};
+    const IMPORT_MIGRATION_KEY = 'sports_portal_local_import_v1';
     const STORAGE_KEY = 'sports_league_manager_v4';
     const HALAQA_SESSION_KEY = 'sports_halaqa_session_v2';
 
@@ -1279,7 +1260,6 @@
     let tempMatchEvents = [];
     let confirmCallback = null;
     let deferredInstallPrompt = null;
-    let isSyncing = false;
 
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
@@ -1290,7 +1270,7 @@
     function cleanData(o) {
       const map = { '<': '‹', '>': '›', '"': '”', "'": '’', '`': '’' };
       Object.keys(o || {}).forEach(k => {
-        if (k === 'cloudUrl' || k === 'pin') return;
+        if (k === 'pin') return;
         if (typeof o[k] === 'string') o[k] = o[k].replace(/[<>"'`]/g, c => map[c]);
         else if (o[k] && typeof o[k] === 'object') cleanData(o[k]);
       });
@@ -1305,7 +1285,8 @@
       return null;
     }
 
-    function mergeWithDefaults(rawObj, baseUrl = '') {
+    function mergeWithDefaults(rawObj) {
+      if (rawObj && typeof rawObj === 'object') delete rawObj.cloudUrl;
       cleanData(rawObj);
       const def = createDefaultData();
       const mergedTournaments = { ...def.tournaments };
@@ -1336,28 +1317,36 @@
         halaqaChats: (rawObj.halaqaChats && typeof rawObj.halaqaChats === 'object') ? rawObj.halaqaChats : {},
         tickets: Array.isArray(rawObj.tickets) ? rawObj.tickets : [],
         notifications: Array.isArray(rawObj.notifications) ? rawObj.notifications : def.notifications,
-        tournaments: mergedTournaments,
-        cloudUrl: baseUrl || rawObj.cloudUrl || ''
+        tournaments: mergedTournaments
       };
     }
 
     function loadData() {
-      if (window.__EMBEDDED_DATA__) {
-        const extracted = extractPayload(window.__EMBEDDED_DATA__) || window.__EMBEDDED_DATA__;
-        return mergeWithDefaults(extracted, window.__CLOUD_URL__ || '');
-      }
+      try {
+        if (!localStorage.getItem(IMPORT_MIGRATION_KEY) && window.__INITIAL_IMPORT_DATA__) {
+          const imported = { ...window.__INITIAL_IMPORT_DATA__ };
+          delete imported.cloudUrl;
+          imported.halaqaChats = {};
+          imported.tickets = [];
+          const migrated = mergeWithDefaults(imported);
+          delete migrated.cloudUrl;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          localStorage.setItem(IMPORT_MIGRATION_KEY, 'done');
+          return migrated;
+        }
+      } catch (e) {}
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = extractPayload(JSON.parse(raw));
           if (parsed && parsed.tournaments) {
-            return mergeWithDefaults(parsed, window.__CLOUD_URL__ || parsed.cloudUrl || '');
+            const localData = mergeWithDefaults(parsed);
+            delete localData.cloudUrl;
+            return localData;
           }
         }
       } catch (e) {}
-      const def = createDefaultData();
-      if (window.__CLOUD_URL__) def.cloudUrl = window.__CLOUD_URL__;
-      return def;
+      return mergeWithDefaults(createDefaultData());
     }
 
     function loadHalaqaSession() {
@@ -1379,115 +1368,11 @@
     function saveData(options = {}) {
       if (isReadOnlySnapshot) return;
       cleanData(appData);
+      delete appData.cloudUrl;
       const touchTime = options.touchTime !== false;
-      if (touchTime) {
-        appData.updatedAt = Date.now();
-      } else {
-        appData.updatedAt = Number(appData.updatedAt || Date.now());
-      }
+      if (touchTime) appData.updatedAt = Date.now();
+      else appData.updatedAt = Number(appData.updatedAt || Date.now());
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
-      if (getActiveCloudUrl() && options.syncCloud !== false) {
-        pushToCloud(true);
-      }
-    }
-
-    function normalizeCloudUrl(url) { return url ? url.trim().replace(/\/+$/, '') : ''; }
-    function getActiveCloudUrl() { return normalizeCloudUrl(window.__CLOUD_URL__ || appData?.cloudUrl || ''); }
-
-    function getCloudEndpoint(base) {
-      let clean = normalizeCloudUrl(base);
-      if (clean.includes('script.google.com')) {
-        return { readUrl: clean, writeUrl: clean, writeMethod: 'POST', contentType: 'text/plain;charset=utf-8' };
-      }
-      if (clean.includes('npoint.io')) {
-        clean = clean.replace('www.npoint.io/docs/', 'api.npoint.io/').replace('npoint.io/docs/', 'api.npoint.io/');
-        return { readUrl: clean, writeUrl: clean, writeMethod: 'POST', contentType: 'application/json' };
-      }
-      if (clean.endsWith('.json')) {
-        return { readUrl: clean, writeUrl: clean, writeMethod: 'PUT', contentType: 'application/json' };
-      }
-      return { readUrl: `${clean}/leagueData.json`, writeUrl: `${clean}/leagueData.json`, writeMethod: 'PUT', contentType: 'application/json' };
-    }
-
-    function parseCloudPayload(rawText) {
-      if (!rawText) return null;
-      const trimmed = rawText.trim();
-      if (!trimmed || trimmed === '{}' || trimmed === 'null') return null;
-      let parsed = null;
-      try {
-        parsed = JSON.parse(trimmed);
-      } catch (err) {
-        const start = trimmed.indexOf('{');
-        const end = trimmed.lastIndexOf('}');
-        if (start !== -1 && end !== -1 && end > start) {
-          parsed = JSON.parse(trimmed.slice(start, end + 1));
-        } else {
-          throw err;
-        }
-      }
-      if (typeof parsed === 'string') {
-        parsed = JSON.parse(parsed);
-      }
-      return extractPayload(parsed);
-    }
-
-    async function fetchFromCloud(silent = true) {
-      const base = getActiveCloudUrl();
-      if (!base || isSyncing) return false;
-      isSyncing = true;
-      const { readUrl } = getCloudEndpoint(base);
-      const sep = readUrl.includes('?') ? '&' : '?';
-      try {
-        const res = await fetch(`${readUrl}${sep}_t=${Date.now()}`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        const remote = parseCloudPayload(text);
-        if (remote && remote.tournaments) {
-          appData = mergeWithDefaults(remote, base);
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
-          if (activeView !== 'home' && activeView !== 'my_halaqa' && !appData.tournaments[activeView]) {
-            activeView = 'home';
-          }
-          renderAll();
-          if (!document.getElementById('supervisorChatsModal').classList.contains('hidden')) {
-            renderSupervisorChatModal();
-          }
-          if (!document.getElementById('ticketsManagerModal').classList.contains('hidden')) {
-            renderSupervisorTicketsModal();
-          }
-          if (!silent) showToast('تم جلب وعرض البيانات المحفوظة من السحابة ✓');
-          isSyncing = false;
-          return true;
-        }
-        if (!silent) showToast('الرابط السحابي متصل لكنه فارغ حالياً', 'info');
-      } catch (e) {
-        if (!silent) showToast('تعذر عرض البيانات (' + (e.message || 'تحقق من صلاحية الرابط') + ')', 'error');
-      }
-      isSyncing = false;
-      return false;
-    }
-
-    async function pushToCloud(silent = true) {
-      const base = getActiveCloudUrl();
-      if (!base || isReadOnlySnapshot) return false;
-      const { writeUrl, writeMethod, contentType } = getCloudEndpoint(base);
-      appData.updatedAt = Date.now();
-      try {
-        const res = await fetch(writeUrl, {
-          method: writeMethod,
-          headers: { 'Content-Type': contentType },
-          body: JSON.stringify(appData)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        if (!silent) showToast('تم الحفظ في السحابة بنجاح لجميع الأجهزة ✓');
-        return true;
-      } catch (e) {
-        if (!silent) showToast('تعذر الحفظ السحابي (' + (e.message || 'تحقق من الرابط') + ')', 'error');
-        return false;
-      }
     }
 
     function showToast(msg, type = 'success') {
@@ -1760,19 +1645,6 @@
         notifBadge.classList.remove('hidden');
       } else {
         notifBadge.classList.add('hidden');
-      }
-
-      // Cloud status
-      const hasCloud = Boolean(getActiveCloudUrl());
-      const syncRefreshBtn = document.getElementById('syncRefreshBtn');
-      syncRefreshBtn.classList.toggle('hidden', !hasCloud);
-      syncRefreshBtn.classList.toggle('flex', hasCloud);
-      const cloudBadge = document.getElementById('settingsCloudBadge');
-      if (cloudBadge) {
-        cloudBadge.textContent = hasCloud ? 'مربوط بالسحابة ✓' : 'غير مربوط';
-        cloudBadge.className = hasCloud
-          ? 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold'
-          : 'text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold';
       }
 
       // Supervisor mode toggle
@@ -2941,7 +2813,6 @@
 
     function buildCleanClone() {
       const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll('script[data-cloud-config]').forEach(s => s.remove());
       ['pinModal', 'matchModal', 'teamModal', 'rulesModal', 'shareModal', 'settingsModal', 'confirmModal', 'halaqaLoginModal', 'supervisorChatsModal', 'ticketsManagerModal', 'newTournamentModal', 'notificationsModal', 'installModal'].forEach(id => {
         const m = clone.querySelector('#' + id);
         if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
@@ -3399,7 +3270,6 @@
         const clone = buildCleanClone();
         const safeSnapshot = JSON.parse(JSON.stringify(appData));
         delete safeSnapshot.pin;
-        delete safeSnapshot.cloudUrl;
         safeSnapshot.tickets = [];
         safeSnapshot.halaqaChats = {};
         safeSnapshot.notifications = [];
@@ -3410,7 +3280,6 @@
           });
         })(safeSnapshot);
         const scriptTag = document.createElement('script');
-        scriptTag.setAttribute('data-cloud-config', 'true');
         scriptTag.textContent = `window.__READ_ONLY_SNAPSHOT__ = true; window.__EMBEDDED_DATA__ = ${JSON.stringify(safeSnapshot)};`;
         clone.querySelector('head').prepend(scriptTag);
         const html = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -3438,7 +3307,7 @@
           try {
             const parsed = extractPayload(JSON.parse(reader.result));
             if (parsed && parsed.tournaments) {
-              appData = mergeWithDefaults(parsed, getActiveCloudUrl());
+              appData = mergeWithDefaults(parsed);
               saveData(); renderAll(); closeModal('shareModal');
               showToast('تمت استعادة البيانات بنجاح');
             } else showToast('ملف غير صالح', 'error');
@@ -3447,71 +3316,10 @@
         reader.readAsText(file);
       });
 
-      document.getElementById('syncRefreshBtn').addEventListener('click', () => fetchFromCloud(false));
-
-      // Settings & Cloud Sync
+      // Local supervisor settings
       document.getElementById('openSettingsBtn').addEventListener('click', () => {
         document.getElementById('supervisorNameInput').value = appData.supervisorName || '';
-        document.getElementById('cloudUrlInput').value = getActiveCloudUrl();
         openModal('settingsModal');
-      });
-
-      document.getElementById('connectCloudBtn').addEventListener('click', async () => {
-        const url = normalizeCloudUrl(document.getElementById('cloudUrlInput').value);
-        if (!url.startsWith('https://')) { showToast('أدخل رابطاً صحيحاً يبدأ بـ https://', 'error'); return; }
-        appData.cloudUrl = url;
-        window.__CLOUD_URL__ = url;
-        saveData({ touchTime: true, syncCloud: false });
-        if (await pushToCloud(false)) renderAll();
-      });
-
-      document.getElementById('pullCloudBtn').addEventListener('click', async () => {
-        const url = normalizeCloudUrl(document.getElementById('cloudUrlInput').value || getActiveCloudUrl());
-        if (!url.startsWith('https://')) { showToast('أدخل رابط السحابة أولاً', 'error'); return; }
-        appData.cloudUrl = url;
-        window.__CLOUD_URL__ = url;
-        await fetchFromCloud(false);
-      });
-
-      document.getElementById('copyAppsScriptBtn').addEventListener('click', () => {
-        const gsCode = `function doGet() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  var lastRow = sheet.getLastRow();
-  if (lastRow === 0) return ContentService.createTextOutput('{}').setMimeType(ContentService.MimeType.JSON);
-  var vals = sheet.getRange(1, 1, lastRow, 1).getValues();
-  var data = vals.map(function(r) { return r[0]; }).join('') || '{}';
-  return ContentService.createTextOutput(data).setMimeType(ContentService.MimeType.JSON);
-}
-function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  var str = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
-  sheet.clearContents();
-  var rows = [];
-  for (var i = 0; i < str.length; i += 40000) {
-    rows.push([str.substring(i, i + 40000)]);
-  }
-  if (rows.length > 0) sheet.getRange(1, 1, rows.length, 1).setValues(rows);
-  return ContentService.createTextOutput('{"ok":true}').setMimeType(ContentService.MimeType.JSON);
-}`;
-        copyTextToClipboard(gsCode);
-      });
-
-      document.getElementById('downloadCloudHtmlBtn').addEventListener('click', () => {
-        const url = normalizeCloudUrl(document.getElementById('cloudUrlInput').value || getActiveCloudUrl());
-        if (!url.startsWith('https://')) { showToast('أدخل رابط السحابة أولاً', 'error'); return; }
-        appData.cloudUrl = url;
-        const clone = buildCleanClone();
-        const scriptTag = document.createElement('script');
-        scriptTag.setAttribute('data-cloud-config', 'true');
-        scriptTag.textContent = `window.__CLOUD_URL__ = ${JSON.stringify(url)};`;
-        clone.querySelector('head').prepend(scriptTag);
-        const outHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
-        const dlUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = dlUrl; a.download = 'بوابة-الدوري-مربوطة-بالسحابة.html'; a.click();
-        URL.revokeObjectURL(dlUrl);
-        showToast('تم تنزيل ملف الموقع المربوط بالسحابة');
       });
 
       document.getElementById('saveSupervisorNameBtn').addEventListener('click', () => {
@@ -3528,9 +3336,7 @@ function doPost(e) {
 
       document.getElementById('resetDataBtn').addEventListener('click', () => {
         askConfirm('إعادة التعيين', 'سيتم استرجاع البيانات الافتراضية ومسح التعديلات الحالية. هل أنت متأكد؟', () => {
-          const curCloud = getActiveCloudUrl();
           appData = createDefaultData();
-          if (curCloud) appData.cloudUrl = curCloud;
           saveData(); closeModal('settingsModal'); renderAll();
           showToast('تمت استعادة البيانات الافتراضية');
         });
@@ -3544,14 +3350,6 @@ function doPost(e) {
       document.getElementById('shareImageBtn').addEventListener('click', shareResultsImage);
       window.addEventListener('hashchange', openFromHash);
       openFromHash();
-      if (getActiveCloudUrl()) {
-        fetchFromCloud(true);
-        setInterval(() => {
-          if (!isSupervisor && document.visibilityState === 'visible') {
-            fetchFromCloud(true);
-          }
-        }, 30000);
-      }
       checkUpcomingHalaqaReminders();
       setInterval(checkUpcomingHalaqaReminders, 15 * 60 * 1000);
     });
