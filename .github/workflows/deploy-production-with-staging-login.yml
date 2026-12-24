@@ -1,0 +1,48 @@
+name: Deploy production site with staging login
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out current production site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      - name: Check out staging login page
+        uses: actions/checkout@v4
+        with:
+          ref: staging/supabase-migration
+          path: staging
+
+      - name: Preserve production site and add staging login
+        run: |
+          mkdir -p dist
+          rsync -a --exclude='.git' site/ dist/
+          mkdir -p dist/staging-login
+          cp staging/supabase/staging-login.html dist/staging-login/index.html
+
+      - name: Upload complete Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
