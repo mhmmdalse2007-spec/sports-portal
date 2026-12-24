@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>دخول المشرف | بوابة الدوري التجريبية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>body{font-family:Tajawal,system-ui,sans-serif;background:#f3f7f6}</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-slate-800">
+  <main class="w-full max-w-md">
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-2xl bg-teal-700 text-white grid place-items-center text-2xl mx-auto">🏆</div>
+      <h1 class="text-2xl font-extrabold text-center mt-4">بوابة الدوري التجريبية</h1>
+      <p class="text-sm text-slate-500 text-center mt-2">تسجيل دخول المشرف باستخدام حساب Supabase</p>
+
+      <form id="loginForm" class="mt-7 space-y-4">
+        <label class="block">
+          <span class="block text-sm font-bold mb-1.5">البريد الإلكتروني</span>
+          <input id="email" type="email" autocomplete="username" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-teal-600" placeholder="name@example.com">
+        </label>
+        <label class="block">
+          <span class="block text-sm font-bold mb-1.5">كلمة المرور</span>
+          <input id="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-teal-600" placeholder="أدخل كلمة المرور">
+        </label>
+        <button id="submitBtn" type="submit" class="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-3 transition">تسجيل الدخول</button>
+      </form>
+
+      <div id="status" role="status" aria-live="polite" class="hidden mt-4 rounded-xl p-3 text-sm"></div>
+      <div id="signedIn" class="hidden mt-5 rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+        <p class="font-extrabold text-emerald-900">تم التحقق من حساب المشرف</p>
+        <p id="profileName" class="text-sm text-emerald-800 mt-1"></p>
+        <p class="text-xs text-emerald-700 mt-2">هذه صفحة اختبار تسجيل الدخول فقط. لم يتم ربط وظائف إدارة البطولات بها بعد.</p>
+        <button id="logoutBtn" type="button" class="mt-4 rounded-xl bg-white border border-emerald-300 px-4 py-2 text-sm font-bold text-emerald-900">تسجيل الخروج</button>
+      </div>
+    </section>
+    <p class="text-center text-xs text-slate-500 mt-4">بيئة تجريبية مستقلة — لا تغيّر بيانات الموقع المنشور.</p>
+  </main>
+
+<script>
+  // Publishable key is intended for browser use. Never place a service_role key here.
+  const SUPABASE_URL = 'https://lkneamsbojmyddrlsdam.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_mYFyEIcsPpBhDIbCq8Es2w_me75cgIr';
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const form = document.getElementById('loginForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusBox = document.getElementById('status');
+  const signedIn = document.getElementById('signedIn');
+
+  function showStatus(message, kind = 'error') {
+    statusBox.textContent = message;
+    statusBox.className = 'mt-4 rounded-xl p-3 text-sm ' +
+      (kind === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200');
+  }
+
+  async function verifyAdminSession() {
+    const { data: { user }, error: userError } = await client.auth.getUser();
+    if (userError || !user) return false;
+
+    const { data: profile, error } = await client
+      .from('profiles')
+      .select('display_name, role')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!profile || profile.role !== 'admin') {
+      await client.auth.signOut();
+      throw new Error('تم تسجيل الدخول، لكن الحساب غير مرتبط بصلاحية مشرف في profiles.');
+    }
+
+    document.getElementById('profileName').textContent =
+      (profile.display_name || user.email || 'المشرف') + ' — الصلاحية: ' + profile.role;
+    form.classList.add('hidden');
+    signedIn.classList.remove('hidden');
+    showStatus('تم تسجيل الدخول والتحقق من صلاحية المشرف بنجاح.', 'success');
+    return true;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'جارٍ التحقق...';
+    statusBox.classList.add('hidden');
+    try {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const { error } = await client.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await verifyAdminSession();
+    } catch (error) {
+      showStatus(error.message || 'تعذر تسجيل الدخول. تحقق من البيانات وحاول مجدداً.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'تسجيل الدخول';
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await client.auth.signOut();
+    signedIn.classList.add('hidden');
+    form.classList.remove('hidden');
+    document.getElementById('password').value = '';
+    statusBox.classList.add('hidden');
+  });
+
+  // Restore and verify an existing session on page reload.
+  verifyAdminSession().catch(() => {});
+</script>
+</body>
+</html>
