@@ -1,0 +1,45 @@
+name: Deploy staging login page
+
+on:
+  push:
+    branches:
+      - staging/supabase-migration
+    paths:
+      - 'supabase/staging-login.html'
+      - '.github/workflows/deploy-staging-login.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: staging-login-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: staging/supabase-migration
+
+      - name: Prepare isolated login page
+        run: |
+          mkdir -p dist
+          cp supabase/staging-login.html dist/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
