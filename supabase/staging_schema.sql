@@ -89,15 +89,6 @@ create policy "profile read self or admin" on public.profiles
 for select to authenticated
 using (id = auth.uid() or public.current_user_role() = 'admin');
 
-create policy "profile update self limited" on public.profiles
-for update to authenticated
-using (id = auth.uid())
-with check (
-  id = auth.uid()
-  and role = (select p.role from public.profiles p where p.id = auth.uid())
-  and halaqa_id is not distinct from (select p.halaqa_id from public.profiles p where p.id = auth.uid())
-);
-
 create policy "halaqa read own or admin" on public.halaqas
 for select to authenticated
 using (
@@ -174,7 +165,7 @@ with check (public.current_user_role() = 'admin');
 
 grant usage on schema public to anon, authenticated;
 grant select on public.tournaments, public.tournament_payloads to anon, authenticated;
-grant select, update on public.profiles to authenticated;
+grant select on public.profiles to authenticated;
 grant select, insert, delete on public.halaqa_messages to authenticated;
 grant select, insert, update on public.objections to authenticated;
 grant select, insert, update, delete on public.halaqas to authenticated;
